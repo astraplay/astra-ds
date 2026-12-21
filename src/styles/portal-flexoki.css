@@ -1,0 +1,581 @@
+/* ============================================================================
+ * AstraPlay Portal Flexoki Theme (Light & Dark Base)
+ * Official Flexoki Palette (Steph Ango / MIT)
+ * Scoped to Backoffice & Manager portals via @import "@astraplay/ds/portal-styles"
+ * ============================================================================ */
+
+@theme {
+    /* Base Warm Neutrals (mapped to slate & zinc scales used across Backoffice / Manager) */
+    --color-slate-50: #F2F0E5;
+    --color-slate-100: #E6E4D9;
+    --color-slate-200: #CECDC3;
+    --color-slate-300: #B7B5AC;
+    --color-slate-400: #9F9D96;
+    --color-slate-500: #878580;
+    --color-slate-600: #6F6E69;
+    --color-slate-700: #575653;
+    --color-slate-800: #343331;
+    --color-slate-900: #1C1B1A;
+    --color-slate-950: #100F0F;
+
+    --color-zinc-50: #F2F0E5;
+    --color-zinc-100: #E6E4D9;
+    --color-zinc-200: #CECDC3;
+    --color-zinc-300: #B7B5AC;
+    --color-zinc-400: #9F9D96;
+    --color-zinc-500: #878580;
+    --color-zinc-600: #6F6E69;
+    --color-zinc-700: #575653;
+    --color-zinc-800: #343331;
+    --color-zinc-900: #1C1B1A;
+    --color-zinc-950: #100F0F;
+
+    --color-gray-50: #F2F0E5;
+    --color-gray-100: #E6E4D9;
+    --color-gray-200: #CECDC3;
+    --color-gray-300: #B7B5AC;
+    --color-gray-400: #9F9D96;
+    --color-gray-500: #878580;
+    --color-gray-600: #6F6E69;
+    --color-gray-700: #575653;
+    --color-gray-800: #343331;
+    --color-gray-900: #1C1B1A;
+    --color-gray-950: #100F0F;
+
+    --color-neutral-50: #F2F0E5;
+    --color-neutral-100: #E6E4D9;
+    --color-neutral-200: #CECDC3;
+    --color-neutral-300: #B7B5AC;
+    --color-neutral-400: #9F9D96;
+    --color-neutral-500: #878580;
+    --color-neutral-600: #6F6E69;
+    --color-neutral-700: #575653;
+    --color-neutral-800: #343331;
+    --color-neutral-900: #1C1B1A;
+    --color-neutral-950: #100F0F;
+
+    /* Accent: Flexoki Orange (Light 600 #BC5215 · Dark 400 #DA702C) */
+    --color-brand-50: #FFE7CE;
+    --color-brand-100: #FED3AF;
+    --color-brand-200: #F9AE77;
+    --color-brand-300: #EC8B49;
+    --color-brand-400: #DA702C;
+    --color-brand-500: #CB6120;
+    --color-brand-600: #BC5215;
+    --color-brand-700: #9D4310;
+    --color-brand-800: #71320D;
+    --color-brand-900: #40200D;
+    --color-brand-950: #40200D;
+
+    --color-orange-50: #FFE7CE;
+    --color-orange-100: #FED3AF;
+    --color-orange-200: #F9AE77;
+    --color-orange-300: #EC8B49;
+    --color-orange-400: #DA702C;
+    --color-orange-500: #CB6120;
+    --color-orange-600: #BC5215;
+    --color-orange-700: #9D4310;
+    --color-orange-800: #71320D;
+    --color-orange-900: #40200D;
+    --color-orange-950: #40200D;
+
+    --color-amber-50: #FFE7CE;
+    --color-amber-100: #FED3AF;
+    --color-amber-200: #F9AE77;
+    --color-amber-300: #EC8B49;
+    --color-amber-400: #DA702C;
+    --color-amber-500: #CB6120;
+    --color-amber-600: #BC5215;
+    --color-amber-700: #9D4310;
+    --color-amber-800: #71320D;
+    --color-amber-900: #40200D;
+    --color-amber-950: #40200D;
+
+    /* Danger: Flexoki Red (Light 600 #AF3029 · Dark 400 #D14D41) */
+    --color-rose-50: #FFE1D5;
+    --color-rose-100: #FFCABB;
+    --color-rose-200: #F89A8A;
+    --color-rose-300: #E8705F;
+    --color-rose-400: #D14D41;
+    --color-rose-500: #C03E35;
+    --color-rose-600: #AF3029;
+    --color-rose-700: #942822;
+    --color-rose-800: #6C201C;
+    --color-rose-900: #3E1715;
+    --color-rose-950: #3E1715;
+
+    --color-red-50: #FFE1D5;
+    --color-red-100: #FFCABB;
+    --color-red-200: #F89A8A;
+    --color-red-300: #E8705F;
+    --color-red-400: #D14D41;
+    --color-red-500: #C03E35;
+    --color-red-600: #AF3029;
+    --color-red-700: #942822;
+    --color-red-800: #6C201C;
+    --color-red-900: #3E1715;
+    --color-red-950: #3E1715;
+
+    /* Success: Flexoki Green (Light 600 #66800B · Dark 400 #879A39) */
+    --color-emerald-50: #EDEECF;
+    --color-emerald-100: #DDE2B2;
+    --color-emerald-200: #BEC97E;
+    --color-emerald-300: #A0AF54;
+    --color-emerald-400: #879A39;
+    --color-emerald-500: #768D21;
+    --color-emerald-600: #66800B;
+    --color-emerald-700: #536907;
+    --color-emerald-800: #3D4C07;
+    --color-emerald-900: #252D09;
+    --color-emerald-950: #252D09;
+
+    --color-green-50: #EDEECF;
+    --color-green-100: #DDE2B2;
+    --color-green-200: #BEC97E;
+    --color-green-300: #A0AF54;
+    --color-green-400: #879A39;
+    --color-green-500: #768D21;
+    --color-green-600: #66800B;
+    --color-green-700: #536907;
+    --color-green-800: #3D4C07;
+    --color-green-900: #252D09;
+    --color-green-950: #252D09;
+
+    /* Link / Info: Flexoki Blue (Light 600 #205EA6 · Dark 400 #4385BE) */
+    --color-sky-50: #E1ECEB;
+    --color-sky-100: #C6DDE8;
+    --color-sky-200: #92BFDB;
+    --color-sky-300: #66A0C8;
+    --color-sky-400: #4385BE;
+    --color-sky-500: #3171B2;
+    --color-sky-600: #205EA6;
+    --color-sky-700: #1A4F8C;
+    --color-sky-800: #163B66;
+    --color-sky-900: #12253B;
+    --color-sky-950: #12253B;
+
+    --color-blue-50: #E1ECEB;
+    --color-blue-100: #C6DDE8;
+    --color-blue-200: #92BFDB;
+    --color-blue-300: #66A0C8;
+    --color-blue-400: #4385BE;
+    --color-blue-500: #3171B2;
+    --color-blue-600: #205EA6;
+    --color-blue-700: #1A4F8C;
+    --color-blue-800: #163B66;
+    --color-blue-900: #12253B;
+    --color-blue-950: #12253B;
+
+    --color-indigo-50: #E1ECEB;
+    --color-indigo-100: #C6DDE8;
+    --color-indigo-200: #92BFDB;
+    --color-indigo-300: #66A0C8;
+    --color-indigo-400: #4385BE;
+    --color-indigo-500: #3171B2;
+    --color-indigo-600: #205EA6;
+    --color-indigo-700: #1A4F8C;
+    --color-indigo-800: #163B66;
+    --color-indigo-900: #12253B;
+    --color-indigo-950: #12253B;
+
+    /* Warm Purple (Flexoki Purple) */
+    --color-violet-50: #F3E6F8;
+    --color-violet-100: #E2D9E9;
+    --color-violet-200: #C4B9E0;
+    --color-violet-300: #A699D0;
+    --color-violet-400: #8B7EC8;
+    --color-violet-500: #735EB5;
+    --color-violet-600: #5E409D;
+    --color-violet-700: #4F3685;
+    --color-violet-800: #3C2A62;
+    --color-violet-900: #261C39;
+    --color-violet-950: #261C39;
+
+    --color-purple-50: #F3E6F8;
+    --color-purple-100: #E2D9E9;
+    --color-purple-200: #C4B9E0;
+    --color-purple-300: #A699D0;
+    --color-purple-400: #8B7EC8;
+    --color-purple-500: #735EB5;
+    --color-purple-600: #5E409D;
+    --color-purple-700: #4F3685;
+    --color-purple-800: #3C2A62;
+    --color-purple-900: #261C39;
+    --color-purple-950: #261C39;
+}
+
+@layer base {
+    :root,
+    [data-theme="light"] {
+        /* Raw Flexoki Reference Tokens */
+        --flexoki-paper: #FFFCF0;
+        --flexoki-black: #100F0F;
+        --flexoki-base-50: #F2F0E5;
+        --flexoki-base-100: #E6E4D9;
+        --flexoki-base-150: #DAD8CE;
+        --flexoki-base-200: #CECDC3;
+        --flexoki-base-300: #B7B5AC;
+        --flexoki-base-400: #9F9D96;
+        --flexoki-base-500: #878580;
+        --flexoki-base-600: #6F6E69;
+        --flexoki-base-700: #575653;
+        --flexoki-base-800: #403E3C;
+        --flexoki-base-850: #343331;
+        --flexoki-base-900: #282726;
+        --flexoki-base-950: #1C1B1A;
+
+        --flexoki-red-400: #D14D41;
+        --flexoki-red-600: #AF3029;
+        --flexoki-orange-400: #DA702C;
+        --flexoki-orange-600: #BC5215;
+        --flexoki-green-400: #879A39;
+        --flexoki-green-600: #66800B;
+        --flexoki-blue-400: #4385BE;
+        --flexoki-blue-600: #205EA6;
+
+        /* Light Mode Semantic Surfaces (Paper #FFFCF0 + 50 #F2F0E5 + UI #E6E4D9/#DAD8CE) */
+        --bg-surface: #FFFCF0;
+        --bg-card: #FFFCF0;
+        --bg-card-muted: #F2F0E5;
+        --bg-control: #FFFCF0;
+        --bg-control-hover: #F2F0E5;
+        --bg-input: #FFFCF0;
+        --bg-sidebar: #F2F0E5;
+        --bg-header: rgba(242, 240, 229, 0.92);
+        --color-base: #F2F0E5;
+        --text-main: #100F0F;
+        --text-muted: #6F6E69;
+        --border-subtle: #DAD8CE;
+        --border-control: #CECDC3;
+        --border-control-hover: #B7B5AC;
+
+        --glass-bg-base: rgba(242, 240, 229, 0.90);
+        --glass-bg-elevated: rgba(255, 252, 240, 0.96);
+        --glass-bg-modal: rgba(255, 252, 240, 0.99);
+        --glass-bg-subtle: rgba(230, 228, 217, 0.72);
+        --glass-border: #DAD8CE;
+        --glass-border-specular: #FFFCF0;
+        --glass-specular-highlight: inset 0 1px 0 0 rgba(255, 252, 240, 0.95);
+        --glass-shadow: 0 1px 2px 0 rgba(16, 15, 15, 0.04), 0 8px 24px -4px rgba(16, 15, 15, 0.06);
+        --glass-shadow-elevated: 0 4px 12px -2px rgba(16, 15, 15, 0.06), 0 18px 40px -8px rgba(16, 15, 15, 0.11);
+
+        /* PrimeVue Volt Tokens - Light Mode Flexoki */
+        --p-primary-50: #FFE7CE;
+        --p-primary-100: #FED3AF;
+        --p-primary-200: #F9AE77;
+        --p-primary-300: #EC8B49;
+        --p-primary-400: #DA702C;
+        --p-primary-500: #CB6120;
+        --p-primary-600: #BC5215;
+        --p-primary-700: #9D4310;
+        --p-primary-800: #71320D;
+        --p-primary-900: #40200D;
+        --p-primary-950: #40200D;
+
+        --p-surface-0: #FFFCF0;
+        --p-surface-50: #F2F0E5;
+        --p-surface-100: #E6E4D9;
+        --p-surface-150: #DAD8CE;
+        --p-surface-200: #CECDC3;
+        --p-surface-300: #B7B5AC;
+        --p-surface-400: #9F9D96;
+        --p-surface-500: #878580;
+        --p-surface-600: #6F6E69;
+        --p-surface-700: #575653;
+        --p-surface-800: #343331;
+        --p-surface-900: #1C1B1A;
+        --p-surface-950: #100F0F;
+
+        --p-primary-color: #BC5215;
+        --p-primary-contrast-color: #FFFCF0;
+        --p-primary-hover-color: #9D4310;
+        --p-primary-active-color: #71320D;
+        --p-content-border-color: #E6E4D9;
+        --p-content-hover-background: #E6E4D9;
+        --p-content-hover-color: #100F0F;
+        --p-highlight-background: #FFE7CE;
+        --p-highlight-color: #9D4310;
+        --p-text-color: #100F0F;
+        --p-text-muted-color: #6F6E69;
+
+        color-scheme: light;
+        --scrollbar-track: #F2F0E5;
+        --scrollbar-track-surface: transparent;
+        --scrollbar-thumb: #CECDC3;
+        --scrollbar-thumb-hover: #9F9D96;
+    }
+
+    .dark,
+    [data-theme="dark"] {
+        /* Dark Mode Semantic Surfaces (Black #100F0F + BG-2 #1C1B1A + UI #282726/#343331/#403E3C + TX #CECDC3) */
+        --bg-surface: #100F0F;
+        --bg-card: #1C1B1A;
+        --bg-card-muted: #282726;
+        --bg-control: #282726;
+        --bg-control-hover: #343331;
+        --bg-input: #100F0F;
+        --bg-sidebar: #100F0F;
+        --bg-header: rgba(16, 15, 15, 0.92);
+        --color-base: #100F0F;
+        --text-main: #CECDC3;
+        --text-muted: #878580;
+        --border-subtle: #343331;
+        --border-control: #343331;
+        --border-control-hover: #403E3C;
+
+        --glass-bg-base: rgba(16, 15, 15, 0.90);
+        --glass-bg-elevated: rgba(28, 27, 26, 0.94);
+        --glass-bg-modal: rgba(28, 27, 26, 0.98);
+        --glass-bg-subtle: rgba(40, 39, 38, 0.72);
+        --glass-border: #282726;
+        --glass-border-specular: #343331;
+        --glass-specular-highlight: inset 0 1px 0 0 rgba(206, 205, 195, 0.06);
+        --glass-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.45), 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+        --glass-shadow-elevated: 0 8px 24px -4px rgba(0, 0, 0, 0.55), 0 24px 52px -8px rgba(0, 0, 0, 0.78);
+
+        /* PrimeVue Volt Tokens - Dark Mode Flexoki */
+        --p-primary-50: #FFE7CE;
+        --p-primary-100: #FED3AF;
+        --p-primary-200: #F9AE77;
+        --p-primary-300: #EC8B49;
+        --p-primary-400: #DA702C;
+        --p-primary-500: #CB6120;
+        --p-primary-600: #BC5215;
+        --p-primary-700: #9D4310;
+        --p-primary-800: #71320D;
+        --p-primary-900: #40200D;
+        --p-primary-950: #40200D;
+
+        --p-surface-0: #CECDC3;
+        --p-surface-50: #9F9D96;
+        --p-surface-100: #878580;
+        --p-surface-200: #6F6E69;
+        --p-surface-300: #575653;
+        --p-surface-400: #403E3C;
+        --p-surface-500: #343331;
+        --p-surface-600: #282726;
+        --p-surface-700: #282726;
+        --p-surface-800: #1C1B1A;
+        --p-surface-900: #1C1B1A;
+        --p-surface-950: #100F0F;
+
+        --p-primary-color: #DA702C;
+        --p-primary-contrast-color: #100F0F;
+        --p-primary-hover-color: #EC8B49;
+        --p-primary-active-color: #CB6120;
+        --p-content-border-color: #282726;
+        --p-content-hover-background: rgba(206, 205, 195, 0.08);
+        --p-content-hover-color: #CECDC3;
+        --p-highlight-background: rgba(218, 112, 44, 0.16);
+        --p-highlight-color: #F9AE77;
+        --p-text-color: #CECDC3;
+        --p-text-muted-color: #878580;
+
+        color-scheme: dark;
+        --scrollbar-track: #100F0F;
+        --scrollbar-track-surface: transparent;
+        --scrollbar-thumb: #403E3C;
+        --scrollbar-thumb-hover: #575653;
+    }
+
+    html[data-bg-style="grid"] body {
+        background-color: #FFFCF0;
+        background-image:
+            linear-gradient(to right, rgba(16, 15, 15, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(16, 15, 15, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-attachment: fixed;
+    }
+
+    html[data-bg-style="gradient"] body {
+        background-color: #FFFCF0;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(242, 240, 229, 0.9) 0px, transparent 52%),
+            radial-gradient(at 100% 0%, rgba(255, 231, 206, 0.4) 0px, transparent 48%),
+            radial-gradient(at 100% 100%, rgba(230, 228, 217, 0.65) 0px, transparent 55%);
+        background-attachment: fixed;
+    }
+
+    html[data-bg-style="neutral"] body {
+        background-color: #F2F0E5;
+        background-image: none;
+    }
+
+    html.dark[data-bg-style="gradient"] body,
+    html[data-theme="dark"][data-bg-style="gradient"] body {
+        background-color: #100F0F;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(218, 112, 44, 0.06) 0px, transparent 48%),
+            radial-gradient(at 100% 0%, rgba(40, 39, 38, 0.35) 0px, transparent 48%),
+            radial-gradient(at 50% 100%, rgba(28, 27, 26, 0.5) 0px, transparent 60%);
+        background-attachment: fixed;
+    }
+
+    html.dark[data-bg-style="grid"] body,
+    html[data-theme="dark"][data-bg-style="grid"] body {
+        background-color: #100F0F;
+        background-image:
+            linear-gradient(to right, rgba(206, 205, 195, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(206, 205, 195, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-attachment: fixed;
+    }
+
+    html.dark[data-bg-style="neutral"] body,
+    html[data-theme="dark"][data-bg-style="neutral"] body {
+        background-color: #100F0F;
+        background-image: none;
+    }
+}
+
+.astra-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #CECDC3, transparent);
+}
+
+.dark .astra-hairline,
+[data-theme="dark"] .astra-hairline {
+    background: linear-gradient(90deg, transparent, #343331, transparent);
+}
+
+.astra-liquid-canvas {
+    background-color: var(--color-base);
+    background-image:
+        radial-gradient(at 8% 0%, rgba(242, 240, 229, 0.9) 0px, transparent 52%),
+        radial-gradient(at 92% 0%, rgba(255, 231, 206, 0.38) 0px, transparent 48%),
+        radial-gradient(at 60% 100%, rgba(230, 228, 217, 0.65) 0px, transparent 55%);
+    background-attachment: fixed;
+}
+
+.dark .astra-liquid-canvas,
+[data-theme="dark"] .astra-liquid-canvas {
+    background-color: var(--color-base);
+    background-image:
+        radial-gradient(at 10% 0%, rgba(218, 112, 44, 0.06) 0px, transparent 48%),
+        radial-gradient(at 90% 0%, rgba(52, 51, 49, 0.25) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(40, 39, 38, 0.35) 0px, transparent 55%);
+}
+
+.spotlight-card::before {
+    background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(188, 82, 21, 0.07),
+        transparent 40%
+    );
+}
+
+.dark .spotlight-card::before {
+    background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(218, 112, 44, 0.09),
+        transparent 40%
+    );
+}
+
+.astra-aura-banner {
+    background:
+        radial-gradient(at 85% 15%, rgba(188, 82, 21, 0.12) 0px, transparent 58%),
+        radial-gradient(at 15% 85%, rgba(32, 94, 166, 0.07) 0px, transparent 55%),
+        linear-gradient(135deg, #FFFCF0, #F2F0E5);
+    border-bottom: 1px solid #DAD8CE;
+}
+
+.dark .astra-aura-banner,
+[data-theme="dark"] .astra-aura-banner {
+    background:
+        radial-gradient(at 85% 15%, rgba(218, 112, 44, 0.16) 0px, transparent 58%),
+        radial-gradient(at 15% 85%, rgba(64, 62, 60, 0.18) 0px, transparent 55%),
+        linear-gradient(135deg, #1C1B1A, #282726);
+    border-bottom: 1px solid #282726;
+}
+
+/* Warm Paper (#FFFCF0) & Black (#100F0F/#1C1B1A) Card, Panel & Button Semantic Polish (never inside live Website preview) */
+[data-astra-card="true"]:not([data-variant="ai-dark"]):not([data-variant="muted"]):not([data-website-themed="true"] [data-astra-card="true"]),
+[data-astra-panel="true"]:not([data-website-themed="true"] [data-astra-panel="true"]) {
+    background-color: var(--bg-card);
+    border-color: var(--p-content-border-color);
+    color: var(--text-main);
+}
+
+[data-astra-card="true"][data-variant="muted"]:not([data-website-themed="true"] [data-astra-card="true"]) {
+    background-color: var(--bg-card-muted);
+    border-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+[data-astra-panel-section="true"]:not([data-website-themed="true"] [data-astra-panel-section="true"]) {
+    background-color: var(--bg-card);
+    border-color: var(--p-content-border-color);
+}
+
+[data-astra-button="true"][data-variant="secondary"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    background-color: var(--bg-control);
+    border-color: var(--border-control);
+    color: var(--text-main);
+}
+
+[data-astra-button="true"][data-variant="secondary"]:not([data-website-themed="true"] [data-astra-button="true"]):hover {
+    background-color: var(--bg-control-hover);
+    border-color: var(--border-control-hover);
+}
+
+/* Primary & Accent Focal Action -> Flexoki Orange (#BC5215 Light / #DA702C Dark) */
+[data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]),
+[data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    background-color: #BC5215;
+    border-color: transparent;
+    color: #FFFCF0;
+}
+
+[data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]):hover,
+[data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]):hover {
+    background-color: #9D4310;
+}
+
+.dark [data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]),
+.dark [data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]),
+[data-theme="dark"] [data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]),
+[data-theme="dark"] [data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    background-color: #DA702C;
+    color: #100F0F;
+}
+
+.dark [data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]):hover,
+.dark [data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]):hover,
+[data-theme="dark"] [data-astra-button="true"][data-variant="primary"]:not([data-website-themed="true"] [data-astra-button="true"]):hover,
+[data-theme="dark"] [data-astra-button="true"][data-variant="accent"]:not([data-website-themed="true"] [data-astra-button="true"]):hover {
+    background-color: #EC8B49;
+}
+
+/* Danger -> Solid Flexoki Red (#AF3029 Light / #D14D41 Dark), never outline/transparent */
+[data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    background-color: #AF3029;
+    border-color: transparent;
+    color: #FFFCF0;
+}
+
+[data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]):hover {
+    background-color: #942822;
+}
+
+.dark [data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]),
+[data-theme="dark"] [data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    background-color: #D14D41;
+    border-color: transparent;
+    color: #100F0F;
+}
+
+.dark [data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]):hover,
+[data-theme="dark"] [data-astra-button="true"][data-variant="danger"]:not([data-website-themed="true"] [data-astra-button="true"]):hover {
+    background-color: #E8705F;
+}
+
+/* Link -> Flexoki Blue (#205EA6 Light / #4385BE Dark) */
+[data-astra-button="true"][data-variant="link"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    color: #205EA6;
+}
+
+.dark [data-astra-button="true"][data-variant="link"]:not([data-website-themed="true"] [data-astra-button="true"]),
+[data-theme="dark"] [data-astra-button="true"][data-variant="link"]:not([data-website-themed="true"] [data-astra-button="true"]) {
+    color: #4385BE;
+}

@@ -1,0 +1,501 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@source "../";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --color-brand-50: #eff6ff;
+    --color-brand-100: #dbeafe;
+    --color-brand-200: #bfdbfe;
+    --color-brand-300: #93c5fd;
+    --color-brand-400: #60a5fa;
+    --color-brand-500: #3b82f6;
+    --color-brand-600: #2563eb;
+    --color-brand-700: #1d4ed8;
+    --color-brand-800: #1e40af;
+    --color-brand-900: #1e3a8a;
+    --color-brand-950: #172554;
+
+    --shadow-soft-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 2px 8px -1px rgba(0, 0, 0, 0.04);
+    --shadow-active-card: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+    --shadow-ai-glow: 0 4px 14px 0 rgba(124, 58, 237, 0.18);
+    --shadow-dropdown: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-glass-card: var(--glass-shadow);
+    --shadow-glass-dock: var(--glass-shadow);
+    --shadow-glass-elevated: var(--glass-shadow-elevated);
+}
+
+@layer base {
+    :root,
+    [data-theme="light"] {
+        --bg-surface: #f1f4f9;
+        --bg-card: #ffffff;
+        --bg-card-muted: #f1f5f9;
+        --bg-control: #ffffff;
+        --bg-control-hover: #f8fafc;
+        --bg-input: #ffffff;
+        --bg-sidebar: #f8fafc;
+        --bg-header: rgba(248, 250, 252, 0.88);
+        --color-base: #f1f4f9;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border-subtle: rgba(148, 163, 184, 0.28);
+        --border-control: rgba(148, 163, 184, 0.45);
+        --border-control-hover: rgba(100, 116, 139, 0.55);
+
+        /* Liquid Glass Surface & Elevation Tokens - Light Mode */
+        --glass-bg-base: rgba(248, 250, 252, 0.84);
+        --glass-bg-elevated: rgba(255, 255, 255, 0.96);
+        --glass-bg-modal: rgba(255, 255, 255, 0.98);
+        --glass-bg-subtle: rgba(241, 245, 249, 0.72);
+        --glass-border: rgba(148, 163, 184, 0.34);
+        --glass-border-specular: var(--glass-border);
+        --glass-specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+        --glass-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+        --glass-shadow-elevated: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 18px 40px -8px rgba(15, 23, 42, 0.12);
+
+        /* Legacy aliases kept for backwards compatibility */
+        --glass-bg: var(--glass-bg-base);
+        --glass-edge-stroke: var(--glass-border);
+        --glass-highlight: rgba(255, 255, 255, 0.95);
+
+        /* PrimeVue Volt Color Tokens - Light Mode (Monochrome Minimalist) */
+        --p-primary-50: #f8fafc;
+        --p-primary-100: #f1f5f9;
+        --p-primary-200: #e2e8f0;
+        --p-primary-300: #cbd5e1;
+        --p-primary-400: #94a3b8;
+        --p-primary-500: #64748b;
+        --p-primary-600: #475569;
+        --p-primary-700: #334155;
+        --p-primary-800: #1e293b;
+        --p-primary-900: #0f172a;
+        --p-primary-950: #020617;
+
+        --p-surface-0: #ffffff;
+        --p-surface-50: #f8fafc;
+        --p-surface-100: #f1f5f9;
+        --p-surface-200: #e2e8f0;
+        --p-surface-300: #cbd5e1;
+        --p-surface-400: #94a3b8;
+        --p-surface-500: #64748b;
+        --p-surface-600: #475569;
+        --p-surface-700: #334155;
+        --p-surface-800: #1e293b;
+        --p-surface-900: #0f172a;
+        --p-surface-950: #0b0f19;
+
+        --p-content-border-radius: 12px;
+        --p-primary-color: #0f172a;
+        --p-primary-contrast-color: #ffffff;
+        --p-primary-hover-color: #1e293b;
+        --p-primary-active-color: #020617;
+        --p-content-border-color: var(--p-surface-200);
+        --p-content-hover-background: var(--p-surface-100);
+        --p-content-hover-color: var(--p-surface-800);
+        --p-highlight-background: #f1f5f9;
+        --p-highlight-color: #0f172a;
+        --p-text-color: var(--p-surface-800);
+        --p-text-muted-color: var(--p-surface-600);
+
+        color-scheme: light;
+        --scrollbar-track: #f1f4f9;
+        --scrollbar-track-surface: transparent;
+        --scrollbar-thumb: rgba(100, 116, 139, 0.36);
+        --scrollbar-thumb-hover: rgba(71, 85, 105, 0.58);
+    }
+
+    .dark,
+    [data-theme="dark"] {
+        --bg-surface: #111216;
+        --bg-card: #1a1c22;
+        --bg-card-muted: #22242c;
+        --bg-control: #22242c;
+        --bg-control-hover: #2b2e38;
+        --bg-input: #141519;
+        --bg-sidebar: #0e0f13;
+        --bg-header: rgba(14, 15, 19, 0.88);
+        --color-base: #0c0d10;
+        --text-main: #f4f5f7;
+        --text-muted: #a1a1aa;
+        --border-subtle: rgba(255, 255, 255, 0.10);
+        --border-control: rgba(255, 255, 255, 0.14);
+        --border-control-hover: rgba(255, 255, 255, 0.24);
+
+        /* Liquid Glass Surface & Elevation Tokens - Neutral Graphite/Charcoal */
+        --glass-bg-base: rgba(18, 19, 24, 0.86);
+        --glass-bg-elevated: rgba(26, 28, 34, 0.92);
+        --glass-bg-modal: rgba(24, 26, 32, 0.98);
+        --glass-bg-subtle: rgba(34, 36, 44, 0.68);
+        --glass-border: rgba(255, 255, 255, 0.11);
+        --glass-border-specular: rgba(255, 255, 255, 0.19);
+        --glass-specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        --glass-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.35), 0 12px 32px -4px rgba(0, 0, 0, 0.55);
+        --glass-shadow-elevated: 0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 24px 52px -8px rgba(0, 0, 0, 0.75);
+
+        /* Legacy aliases kept for backwards compatibility */
+        --glass-bg: var(--glass-bg-base);
+        --glass-edge-stroke: var(--glass-border);
+        --glass-highlight: rgba(255, 255, 255, 0.14);
+
+        /* PrimeVue Volt Color Tokens - Dark Mode */
+        --p-primary-50: #f4f4f5;
+        --p-primary-100: #e4e4e7;
+        --p-primary-200: #d4d4d8;
+        --p-primary-300: #a1a1aa;
+        --p-primary-400: #71717a;
+        --p-primary-500: #52525b;
+        --p-primary-600: #3f3f46;
+        --p-primary-700: #27272a;
+        --p-primary-800: #18181b;
+        --p-primary-900: #111216;
+        --p-primary-950: #0c0d10;
+
+        --p-surface-0: #ffffff;
+        --p-surface-50: #f4f4f5;
+        --p-surface-100: #e4e4e7;
+        --p-surface-200: #d4d4d8;
+        --p-surface-300: #a1a1aa;
+        --p-surface-400: #71717a;
+        --p-surface-500: #52525b;
+        --p-surface-600: #3f3f46;
+        --p-surface-700: #27272a;
+        --p-surface-800: #1a1c22;
+        --p-surface-900: #111216;
+        --p-surface-950: #0c0d10;
+
+        --p-primary-color: #ffffff;
+        --p-primary-contrast-color: #09090b;
+        --p-primary-hover-color: #f4f4f5;
+        --p-primary-active-color: #e4e4e7;
+        --p-content-border-color: rgba(255, 255, 255, 0.11);
+        --p-content-hover-background: rgba(255, 255, 255, 0.08);
+        --p-content-hover-color: #ffffff;
+        --p-highlight-background: rgba(255, 255, 255, 0.12);
+        --p-highlight-color: #ffffff;
+        --p-text-color: #f4f5f7;
+        --p-text-muted-color: #a1a1aa;
+
+        color-scheme: dark;
+        --scrollbar-track: #0c0d10;
+        --scrollbar-track-surface: transparent;
+        --scrollbar-thumb: rgba(161, 161, 170, 0.28);
+        --scrollbar-thumb-hover: rgba(161, 161, 170, 0.48);
+    }
+
+    html {
+        background-color: var(--color-base);
+        color: var(--text-main);
+    }
+
+    *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: var(--scrollbar-track-surface);
+    }
+
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track-surface);
+        }
+
+        html,
+        body {
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+        }
+    }
+
+    body {
+        background-color: var(--color-base);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    html[data-bg-style="grid"] body {
+        background-color: #f8fafc;
+        background-image:
+            linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-attachment: fixed;
+    }
+
+    html[data-bg-style="gradient"] body {
+        background-color: #f8fafc;
+        background-image:
+            radial-gradient(at 0% 0%, hsla(215, 20%, 95%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 0%, hsla(210, 15%, 94%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, hsla(220, 20%, 96%, 1) 0px, transparent 50%);
+        background-attachment: fixed;
+    }
+
+    html.dark[data-bg-style="gradient"] body,
+    html[data-theme="dark"][data-bg-style="gradient"] body {
+        background-color: #121214;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.04) 0px, transparent 50%),
+            radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.03) 0px, transparent 50%),
+            radial-gradient(at 50% 100%, rgba(255, 255, 255, 0.02) 0px, transparent 60%);
+        background-attachment: fixed;
+    }
+
+    html.dark[data-bg-style="grid"] body,
+    html[data-theme="dark"][data-bg-style="grid"] body {
+        background-color: #121214;
+        background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-attachment: fixed;
+    }
+
+    html[data-bg-style="neutral"] body {
+        background-color: #fafafa;
+        background-image: none;
+    }
+
+    html.dark[data-bg-style="neutral"] body,
+    html[data-theme="dark"][data-bg-style="neutral"] body {
+        background-color: #121214;
+        background-image: none;
+    }
+}
+
+/* Liquid Glass Utilities (Canonical quiz-dev + AstraPlay aliases) */
+.glass-card,
+.astra-liquid-glass {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-specular);
+    box-shadow: var(--glass-specular-highlight), var(--glass-shadow);
+}
+
+.glass-surface,
+.astra-liquid-glass-elevated {
+    background: var(--glass-bg-base);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-specular);
+    box-shadow: var(--glass-specular-highlight), var(--glass-shadow-elevated);
+}
+
+.glass-dock {
+    background: var(--glass-bg-modal);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-specular-highlight), var(--glass-shadow-elevated);
+}
+
+.glass-modal {
+    background: var(--glass-bg-modal);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-specular);
+    box-shadow: var(--glass-shadow-elevated);
+}
+
+.glass-specular-t {
+    box-shadow: var(--glass-specular-highlight);
+}
+
+.astra-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.28), transparent);
+}
+
+.dark .astra-hairline,
+[data-theme="dark"] .astra-hairline {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.astra-liquid-canvas {
+    background-color: var(--color-base);
+    background-image:
+        radial-gradient(at 8% 0%, rgba(219, 234, 254, 0.55) 0px, transparent 48%),
+        radial-gradient(at 92% 0%, rgba(224, 231, 255, 0.45) 0px, transparent 48%),
+        radial-gradient(at 60% 100%, rgba(226, 232, 240, 0.55) 0px, transparent 55%);
+    background-attachment: fixed;
+}
+
+.dark .astra-liquid-canvas,
+[data-theme="dark"] .astra-liquid-canvas {
+    background-color: var(--color-base);
+    background-image:
+        radial-gradient(at 10% 0%, rgba(59, 130, 246, 0.07) 0px, transparent 48%),
+        radial-gradient(at 90% 0%, rgba(139, 92, 246, 0.06) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(255, 255, 255, 0.025) 0px, transparent 55%);
+}
+
+/* Interactive Card Spotlight Glow */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(37, 99, 235, 0.06),
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+.dark .spotlight-card::before {
+    background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.06),
+        transparent 40%
+    );
+}
+
+/* Liquid Glass Analytical & Aura Patterns */
+.astra-hatched-glass {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 23, 42, 0.04) 0px,
+        rgba(15, 23, 42, 0.04) 4px,
+        transparent 4px,
+        transparent 10px
+    );
+}
+
+.dark .astra-hatched-glass,
+[data-theme="dark"] .astra-hatched-glass {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 4px,
+        transparent 4px,
+        transparent 10px
+    );
+}
+
+.astra-aura-banner {
+    background:
+        radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.14) 0px, transparent 58%),
+        radial-gradient(at 15% 85%, rgba(15, 23, 42, 0.06) 0px, transparent 55%),
+        linear-gradient(135deg, #f8fafc, #eef2f7);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.dark .astra-aura-banner,
+[data-theme="dark"] .astra-aura-banner {
+    background:
+        radial-gradient(at 85% 15%, rgba(59, 130, 246, 0.22) 0px, transparent 58%),
+        radial-gradient(at 15% 85%, rgba(255, 255, 255, 0.04) 0px, transparent 55%),
+        linear-gradient(135deg, #16181f, #1d212c);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+[data-astra-input="true"][type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+[data-astra-input="true"][type="number"]::-webkit-inner-spin-button,
+[data-astra-input="true"][type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Liquid Glass Skeleton Shimmer */
+@keyframes astra-skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.astra-skeleton-surface {
+    background-color: rgba(148, 163, 184, 0.2);
+}
+
+.astra-skeleton-animated {
+    background-image: linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.16) 0%,
+        rgba(255, 255, 255, 0.52) 50%,
+        rgba(148, 163, 184, 0.16) 100%
+    );
+    background-size: 200% 100%;
+    animation: astra-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .astra-skeleton-surface,
+[data-theme="dark"] .astra-skeleton-surface {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .astra-skeleton-animated,
+[data-theme="dark"] .astra-skeleton-animated {
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.06) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .astra-skeleton-animated {
+        animation: none;
+    }
+}

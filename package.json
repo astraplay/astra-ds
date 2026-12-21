@@ -1,0 +1,99 @@
+{
+  "name": "@astraplay/ds",
+  "version": "0.1.0",
+  "description": "AstraPlay Vue 3, PrimeVue Volt, and Tailwind CSS v4 Design System",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astraplay/astra-ds.git"
+  },
+  "homepage": "https://github.com/astraplay/astra-ds#readme",
+  "bugs": {
+    "url": "https://github.com/astraplay/astra-ds/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "design-system",
+    "primevue",
+    "volt",
+    "tailwindcss",
+    "liquid-glass",
+    "astraplay"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./volt": {
+      "types": "./dist/volt/index.d.ts",
+      "import": "./dist/volt/index.js"
+    },
+    "./styles": "./dist/styles/theme.css",
+    "./portal-styles": "./dist/styles/portal-flexoki.css",
+    "./eslint-config": "./eslint.config.js",
+    "./eslint-consumer": "./eslint.consumer.config.js"
+  },
+  "files": [
+    "dist",
+    "eslint.config.js",
+    "eslint.consumer.config.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json && node -e \"const fs = require('fs'); fs.cpSync('src/styles', 'dist/styles', { recursive: true });\"",
+    "prepack": "npm run build",
+    "type-check": "vue-tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss-primeui": "^0.6.1"
+  },
+  "peerDependencies": {
+    "@primevue/icons": "^4.5.5",
+    "lucide-vue-next": "^1.0.0",
+    "primevue": "^4.5.5",
+    "tailwindcss": "^4.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@primevue/icons": "^4.5.5",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.12.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.13.0",
+    "happy-dom": "^21.0.4",
+    "lucide-vue-next": "^1.0.0",
+    "primevue": "^4.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.71.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
+    "vue-eslint-parser": "^10.4.1",
+    "vue-tsc": "^3.3.14"
+  }
+}
