@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { FileUploadSelectEvent } from 'primevue/fileupload';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
 import { sanitizeSafeUrl } from '../utils/urlSecurity';
 import VoltFileUpload from '../volt/fileupload/FileUpload.vue';
+import AstraFieldError from './AstraFieldError.vue';
 
 interface Props {
     id: string;
+    name?: string;
     label: string;
     accept?: string;
     hint?: string;
@@ -13,10 +20,13 @@ interface Props {
     loading?: boolean;
     disabled?: boolean;
     maxSizeMb?: number;
-    error?: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
+    name: undefined,
     accept: 'image/png,image/jpeg,image/webp',
     hint: undefined,
     currentUrl: null,
@@ -24,6 +34,8 @@ const props = withDefaults(defineProps<Props>(), {
     disabled: false,
     maxSizeMb: 5,
     error: undefined,
+    errors: undefined,
+    invalid: false,
 });
 
 const emit = defineEmits<{
@@ -34,6 +46,17 @@ const rootRef = ref<HTMLElement | null>(null);
 const uploadRef = ref<{ clear?: () => void } | null>(null);
 const localError = ref<string | null>(null);
 const selectedFileName = ref<string | null>(null);
+
+const resolvedErrors = computed(() => {
+    const backendErrors = normalizeFieldErrors(props.error, props.errors, props.name);
+    if (localError.value) {
+        return [localError.value, ...backendErrors];
+    }
+    return backendErrors;
+});
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 
 function clear(): void {
     localError.value = null;
@@ -74,7 +97,12 @@ function handleSelect(event: FileUploadSelectEvent): void {
             {{ label }}
         </label>
 
-        <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.02] p-3">
+        <div
+            class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-3 transition-colors"
+            :class="isInvalid
+                ? 'border-rose-400 bg-rose-50/50 dark:border-rose-500/60 dark:bg-rose-500/10'
+                : 'border-slate-300 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.02]'"
+        >
             <VoltFileUpload
                 :id="id"
                 ref="uploadRef"
@@ -114,8 +142,14 @@ function handleSelect(event: FileUploadSelectEvent): void {
             </a>
         </div>
 
-        <p v-if="localError || error" class="text-xs text-rose-600 dark:text-rose-400">
-            {{ localError || error }}
-        </p>
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
+        >
+            <AstraFieldError v-if="hasError" :errors="resolvedErrors" />
+        </slot>
     </div>
 </template>

@@ -1,20 +1,30 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
+import AstraFieldError from './AstraFieldError.vue';
 
 interface Props {
     id?: string;
+    name?: string;
     label?: string;
     modelValue?: string;
     length?: number;
     groupSize?: number;
     numericOnly?: boolean;
     align?: 'center' | 'start';
-    error?: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
     disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     id: 'security-code',
+    name: undefined,
     label: undefined,
     modelValue: '',
     length: 8,
@@ -22,6 +32,8 @@ const props = withDefaults(defineProps<Props>(), {
     numericOnly: false,
     align: 'center',
     error: undefined,
+    errors: undefined,
+    invalid: false,
     disabled: false,
 });
 
@@ -32,6 +44,11 @@ const emit = defineEmits<{
 
 const slots = ref<string[]>(Array.from({ length: props.length }, () => ''));
 const inputRefs = ref<Array<HTMLInputElement | null>>([]);
+
+const resolvedErrors = computed(() => normalizeFieldErrors(props.error, props.errors, props.name));
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 
 function sanitizeAlphanumeric(raw: string): string {
     if (props.numericOnly) {
@@ -222,7 +239,7 @@ defineExpose({
                     data-astra-security-slot="true"
                     class="h-11 w-9 sm:h-12 sm:w-10 rounded-xl border text-center font-mono text-base sm:text-lg font-bold uppercase tracking-wider transition-all focus:outline-none focus:ring-2"
                     :class="[
-                        error
+                        isInvalid
                             ? 'border-rose-400 bg-rose-50/60 text-rose-900 focus:border-rose-500 focus:ring-rose-500/30 dark:border-rose-500/60 dark:bg-rose-500/10 dark:text-rose-200'
                             : 'border-slate-300/90 bg-white/80 text-slate-900 focus:border-primary-500 focus:ring-primary-500/30 dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:focus:border-primary-400',
                         disabled ? 'cursor-not-allowed opacity-60' : '',
@@ -257,7 +274,7 @@ defineExpose({
                     data-astra-security-slot="true"
                     class="h-11 w-9 sm:h-12 sm:w-10 rounded-xl border text-center font-mono text-base sm:text-lg font-bold uppercase tracking-wider transition-all focus:outline-none focus:ring-2"
                     :class="[
-                        error
+                        isInvalid
                             ? 'border-rose-400 bg-rose-50/60 text-rose-900 focus:border-rose-500 focus:ring-rose-500/30 dark:border-rose-500/60 dark:bg-rose-500/10 dark:text-rose-200'
                             : 'border-slate-300/90 bg-white/80 text-slate-900 focus:border-primary-500 focus:ring-primary-500/30 dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:focus:border-primary-400',
                         disabled ? 'cursor-not-allowed opacity-60' : '',
@@ -269,12 +286,18 @@ defineExpose({
             </div>
         </div>
 
-        <p
-            v-if="error"
-            class="text-xs text-rose-600 dark:text-rose-400"
-            :class="align === 'start' ? 'text-left' : 'text-center'"
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
         >
-            {{ error }}
-        </p>
+            <AstraFieldError
+                v-if="hasError"
+                :errors="resolvedErrors"
+                :align="align === 'start' ? 'left' : 'center'"
+            />
+        </slot>
     </div>
 </template>

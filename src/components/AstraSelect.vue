@@ -1,8 +1,16 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
+import { computed } from 'vue';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
 import VoltSelect from '../volt/select/Select.vue';
+import AstraFieldError from './AstraFieldError.vue';
 
 export interface Props<T extends Record<string, unknown> = Record<string, unknown>> {
     id?: string;
+    name?: string;
     label?: string;
     modelValue?: unknown;
     options: T[];
@@ -12,12 +20,15 @@ export interface Props<T extends Record<string, unknown> = Record<string, unknow
     filter?: boolean;
     showClear?: boolean;
     disabled?: boolean;
-    error?: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
     size?: 'sm' | 'md' | 'lg';
 }
 
-withDefaults(defineProps<Props<T>>(), {
+const props = withDefaults(defineProps<Props<T>>(), {
     id: undefined,
+    name: undefined,
     label: undefined,
     modelValue: undefined,
     optionLabel: 'label',
@@ -27,21 +38,29 @@ withDefaults(defineProps<Props<T>>(), {
     showClear: false,
     disabled: false,
     error: undefined,
+    errors: undefined,
+    invalid: false,
     size: 'md',
 });
 
 const emit = defineEmits<{
     (e: 'update:modelValue', value: unknown): void;
 }>();
+
+const resolvedErrors = computed(() => normalizeFieldErrors(props.error, props.errors, props.name));
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 </script>
 
 <template>
     <div class="flex flex-col gap-1.5 w-full">
-        <label v-if="label" :for="id" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-            {{ label }}
+        <label v-if="label || $slots.label" :for="id" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+            <slot name="label">{{ label }}</slot>
         </label>
         <VoltSelect
             :id="id"
+            :name="name"
             :model-value="modelValue"
             :options="options"
             :option-label="optionLabel"
@@ -50,12 +69,18 @@ const emit = defineEmits<{
             :filter="filter"
             :show-clear="showClear"
             :disabled="disabled"
-            :invalid="Boolean(error)"
+            :invalid="isInvalid"
             :size="size"
             @update:model-value="emit('update:modelValue', $event)"
         />
-        <p v-if="error" class="text-xs text-rose-600 dark:text-rose-400">
-            {{ error }}
-        </p>
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
+        >
+            <AstraFieldError v-if="hasError" :errors="resolvedErrors" />
+        </slot>
     </div>
 </template>

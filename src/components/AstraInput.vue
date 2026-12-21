@@ -8,6 +8,12 @@ import {
     DEFAULT_BRAZIL_PHONE_PREFIX,
     type AstraInputMask,
 } from '../utils/inputMasks';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
+import AstraFieldError from './AstraFieldError.vue';
 
 interface Props {
     id?: string;
@@ -22,7 +28,9 @@ interface Props {
     autocomplete?: string;
     disableHistory?: boolean;
     passwordToggle?: boolean;
-    error?: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
     disabled?: boolean;
     size?: InputSize | `${InputSize}`;
     align?: 'left' | 'center' | 'right';
@@ -42,6 +50,8 @@ const props = withDefaults(defineProps<Props>(), {
     disableHistory: false,
     passwordToggle: false,
     error: undefined,
+    errors: undefined,
+    invalid: false,
     disabled: false,
     size: InputSize.MD,
     align: undefined,
@@ -51,6 +61,11 @@ const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void;
     (e: 'blur', event: FocusEvent): void;
 }>();
+
+const resolvedErrors = computed(() => normalizeFieldErrors(props.error, props.errors, props.name));
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 
 const passwordVisible = ref(false);
 const canTogglePassword = computed(() => props.passwordToggle && props.type === 'password');
@@ -268,7 +283,7 @@ const inputClasses = computed(() => {
                 :data-1p-ignore="disableHistory ? 'true' : undefined"
                 :data-form-type="disableHistory ? 'other' : undefined"
                 :disabled="disabled"
-                :invalid="Boolean(error)"
+                :invalid="isInvalid"
                 :size="size === InputSize.MD ? undefined : size"
                 :class="inputClasses"
                 fluid
@@ -296,8 +311,14 @@ const inputClasses = computed(() => {
                 %
             </span>
         </div>
-        <p v-if="error" class="text-xs text-rose-600 dark:text-rose-400">
-            {{ error }}
-        </p>
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
+        >
+            <AstraFieldError v-if="hasError" :errors="resolvedErrors" />
+        </slot>
     </div>
 </template>

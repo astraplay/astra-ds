@@ -138,4 +138,36 @@ describe('AstraInput', () => {
         await toggleBtn.trigger('click');
         expect(input.attributes('type')).toBe('password');
     });
+
+    it('supports Laravel 422 error arrays, field map, and #error slot', () => {
+        const arrayWrapper = mount(AstraInput, {
+            props: {
+                id: 'email-422',
+                name: 'email',
+                errors: {
+                    email: ['E-mail inválido.', 'Domínio não permitido.'],
+                },
+            },
+        });
+
+        expect(arrayWrapper.text()).toContain('E-mail inválido.');
+        expect(arrayWrapper.text()).toContain('Domínio não permitido.');
+
+        const slotWrapper = mount(AstraInput, {
+            props: {
+                id: 'email-slot',
+                name: 'email',
+                errors: {
+                    email: ['Erro vindo do backend'],
+                },
+            },
+            slots: {
+                error: `<template #error="{ error, errors }">
+                    <span data-testid="custom-error">{{ error }} ({{ errors.length }})</span>
+                </template>`,
+            },
+        });
+
+        expect(slotWrapper.find('[data-testid="custom-error"]').text()).toBe('Erro vindo do backend (1)');
+    });
 });

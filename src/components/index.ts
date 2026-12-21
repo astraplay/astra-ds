@@ -31,6 +31,7 @@ export { default as AstraDataTable, type AstraTableColumn } from './AstraDataTab
 export { default as AstraDatePicker } from './AstraDatePicker.vue';
 export { default as AstraDocumentWebview } from './AstraDocumentWebview.vue';
 export { default as AstraDropdown } from './AstraDropdown.vue';
+export { default as AstraFieldError } from './AstraFieldError.vue';
 export { default as AstraFileUpload } from './AstraFileUpload.vue';
 export { default as AstraImageFocusControl } from './AstraImageFocusControl.vue';
 export { default as AstraInput } from './AstraInput.vue';

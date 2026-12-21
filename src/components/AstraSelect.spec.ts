@@ -60,4 +60,23 @@ describe('AstraSelect', () => {
         expect(combobox.classes()).toContain('leading-snug');
         expect(combobox.classes()).toContain('py-1');
     });
+
+    it('supports Laravel 422 errors and #error slot', () => {
+        const wrapper = mount(AstraSelect, {
+            props: {
+                id: 'role',
+                name: 'role',
+                options: [{ label: 'Admin', value: 'admin' }],
+                errors: { role: ['Selecione um papel válido.'] },
+            },
+            global: {
+                stubs: { Teleport: true },
+            },
+            slots: {
+                error: '<template #error="{ error }"><span data-testid="select-err">{{ error }}</span></template>',
+            },
+        });
+
+        expect(wrapper.find('[data-testid="select-err"]').text()).toBe('Selecione um papel válido.');
+    });
 });

@@ -1,17 +1,31 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
+import AstraFieldError from './AstraFieldError.vue';
 import AstraInput from './AstraInput.vue';
 
 interface Props {
     id: string;
+    name?: string;
     label?: string;
     modelValue: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
     disabled?: boolean;
     swatches?: string[];
 }
 
 const props = withDefaults(defineProps<Props>(), {
+    name: undefined,
     label: undefined,
+    error: undefined,
+    errors: undefined,
+    invalid: false,
     disabled: false,
     swatches: () => [],
 });
@@ -19,6 +33,11 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void;
 }>();
+
+const resolvedErrors = computed(() => normalizeFieldErrors(props.error, props.errors, props.name));
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 
 const hexInput = ref(props.modelValue);
 
@@ -61,8 +80,8 @@ function handleTextChange(raw: string): void {
 
 <template>
     <div class="flex flex-col gap-1.5 w-full">
-        <label v-if="label" :for="id" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-            {{ label }}
+        <label v-if="label || $slots.label" :for="id" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+            <slot name="label">{{ label }}</slot>
         </label>
 
         <div class="flex items-center gap-2">
@@ -85,8 +104,10 @@ function handleTextChange(raw: string): void {
             <div class="flex-1 min-w-0">
                 <AstraInput
                     :id="id"
+                    :name="name"
                     :model-value="hexInput"
                     placeholder="#2563eb"
+                    :invalid="isInvalid"
                     :disabled="disabled"
                     @update:model-value="handleTextChange"
                 />
@@ -106,5 +127,15 @@ function handleTextChange(raw: string): void {
                 @click="emit('update:modelValue', swatch)"
             />
         </div>
+
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
+        >
+            <AstraFieldError v-if="hasError" :errors="resolvedErrors" />
+        </slot>
     </div>
 </template>

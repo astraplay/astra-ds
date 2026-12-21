@@ -38,6 +38,7 @@
 | `AstraDatePicker` | [`AstraDatePicker.vue`](../src/components/AstraDatePicker.vue) | Calendário PrimeVue Volt com suporte Dark Mode |
 | `AstraDocumentWebview` | [`AstraDocumentWebview.vue`](../src/components/AstraDocumentWebview.vue) | Visualizador embutido de documentos com ações seguras |
 | `AstraDropdown` | [`AstraDropdown.vue`](../src/components/AstraDropdown.vue) | Menu flutuante reutilizável |
+| `AstraFieldError` | [`AstraFieldError.vue`](../src/components/AstraFieldError.vue) | Renderização acessível de mensagens de validação (string, lista ou mapa Laravel 422) |
 | `AstraFileUpload` | [`AstraFileUpload.vue`](../src/components/AstraFileUpload.vue) | Upload de arquivos com preview e sanitização de URL |
 | `AstraImageFocusControl` | [`AstraImageFocusControl.vue`](../src/components/AstraImageFocusControl.vue) | Controle interativo de ponto focal (`X`/`Y`) e zoom de imagem |
 | `AstraInput` | [`AstraInput.vue`](../src/components/AstraInput.vue) | Input de texto com máscaras (`email`, `phone`, `date`, `datetime`, `currency`, `percentage`) |
@@ -73,10 +74,11 @@
 ## 3. Tokens, Composables, Enums & Utilitários
 
 - **Tokens (`src/tokens/`)**: [`colors.ts`](../src/tokens/colors.ts), [`liquidGlass.ts`](../src/tokens/liquidGlass.ts), [`typography.ts`](../src/tokens/typography.ts), [`styles.ts`](../src/tokens/styles.ts)
-- **Composables (`src/composables/`)**: [`useTheme.ts`](../src/composables/useTheme.ts), [`useToast.ts`](../src/composables/useToast.ts)
+- **Composables (`src/composables/`)**: [`useTheme.ts`](../src/composables/useTheme.ts), [`useToast.ts`](../src/composables/useToast.ts), [`useValidationErrors.ts`](../src/composables/useValidationErrors.ts)
 - **Enums (`src/enums/`)**: `BadgeEnum`, `ButtonEnum`, `CardEnum`, `InputEnum`, `PanelEnum`, `ProgressEnum`
 - **Utilitários (`src/utils/`)**:
   - [`inputMasks.ts`](../src/utils/inputMasks.ts): máscaras e validadores de e-mail, telefone internacional E.164 (`+55`), data/hora brasileira (`DD/MM/AAAA`), moeda e percentual.
+  - [`laravelValidation.ts`](../src/utils/laravelValidation.ts): normalização e extração de erros Laravel 422 (`extractLaravelValidation`, `normalizeFieldErrors`, `isLaravelValidationResponse`).
   - [`piiMask.ts`](../src/utils/piiMask.ts): mascaramento visual LGPD (`maskPersonName`, `maskEmailAddress`, `maskCpfDisplay`, `maskPhoneDisplay`).
   - [`urlSecurity.ts`](../src/utils/urlSecurity.ts): `sanitizeSafeUrl` contra `javascript:`, `data:`, `vbscript:` e `//`.
   - [`qrCodeMatrix.ts`](../src/utils/qrCodeMatrix.ts): geração pure-TS de matriz QR Code.

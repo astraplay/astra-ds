@@ -24,4 +24,20 @@ describe('AstraColorPicker', () => {
         await swatchButtons[0]!.trigger('click');
         expect(wrapper.emitted('update:modelValue')?.[1]).toEqual(['#10b981']);
     });
+
+    it('supports Laravel 422 errors and #error slot', () => {
+        const wrapper = mount(AstraColorPicker, {
+            props: {
+                id: 'accent',
+                name: 'accent_color',
+                modelValue: '#2563eb',
+                errors: { accent_color: ['Cor inválida.'] },
+            },
+            slots: {
+                error: '<template #error="{ error }"><span data-testid="color-err">{{ error }}</span></template>',
+            },
+        });
+
+        expect(wrapper.find('[data-testid="color-err"]').text()).toBe('Cor inválida.');
+    });
 });

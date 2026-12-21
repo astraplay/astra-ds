@@ -1,6 +1,6 @@
 {
   "name": "@astraplay/ds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AstraPlay Vue 3, PrimeVue Volt, and Tailwind CSS v4 Design System",
   "license": "MIT",
   "type": "module",

@@ -8,6 +8,12 @@ import {
     isValidBrazilianDate,
     isValidBrazilianDateTime,
 } from '../utils/inputMasks';
+import {
+    normalizeFieldErrors,
+    type AstraValidationErrorInput,
+    type LaravelValidationErrorsMap,
+} from '../utils/laravelValidation';
+import AstraFieldError from './AstraFieldError.vue';
 
 interface Props {
     id?: string;
@@ -16,7 +22,9 @@ interface Props {
     modelValue?: string;
     placeholder?: string;
     withTime?: boolean;
-    error?: string;
+    error?: AstraValidationErrorInput;
+    errors?: AstraValidationErrorInput | LaravelValidationErrorsMap | null;
+    invalid?: boolean;
     disabled?: boolean;
     size?: InputSize | `${InputSize}`;
     minDate?: Date;
@@ -33,6 +41,8 @@ const props = withDefaults(defineProps<Props>(), {
     placeholder: undefined,
     withTime: false,
     error: undefined,
+    errors: undefined,
+    invalid: false,
     disabled: false,
     size: InputSize.MD,
     minDate: undefined,
@@ -47,6 +57,11 @@ const emit = defineEmits<{
 }>();
 
 const containerRef = ref<HTMLElement | null>(null);
+
+const resolvedErrors = computed(() => normalizeFieldErrors(props.error, props.errors, props.name));
+const firstError = computed(() => resolvedErrors.value[0]);
+const hasError = computed(() => resolvedErrors.value.length > 0);
+const isInvalid = computed(() => Boolean(props.invalid || hasError.value));
 
 function parseBrazilianToDate(value: string, withTime: boolean): Date | null {
     const trimmed = value.trim();
@@ -223,15 +238,21 @@ const handleBlurCapture = (event: FocusEvent): void => {
             manual-input
             fluid
             :disabled="disabled"
-            :invalid="Boolean(error)"
+            :invalid="isInvalid"
             :size="resolvedPrimeSize"
             :min-date="minDate"
             :max-date="maxDate"
             :pt="pickerPt"
             @update:model-value="handlePickerModelUpdate"
         />
-        <p v-if="error" class="text-xs text-rose-600 dark:text-rose-400">
-            {{ error }}
-        </p>
+        <slot
+            v-if="hasError || $slots.error"
+            name="error"
+            :error="firstError"
+            :errors="resolvedErrors"
+            :has-error="hasError"
+        >
+            <AstraFieldError v-if="hasError" :errors="resolvedErrors" />
+        </slot>
     </div>
 </template>

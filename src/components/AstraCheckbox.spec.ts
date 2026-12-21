@@ -12,4 +12,19 @@ describe('AstraCheckbox', () => {
         await wrapper.find('input[type="checkbox"]').setValue(true);
         expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([true]);
     });
+
+    it('supports Laravel 422 errors and #error slot', () => {
+        const wrapper = mount(AstraCheckbox, {
+            props: {
+                id: 'terms',
+                name: 'accepted_terms',
+                errors: { accepted_terms: ['Aceite obrigatório.'] },
+            },
+            slots: {
+                error: '<template #error="{ error }"><span data-testid="cb-err">{{ error }}</span></template>',
+            },
+        });
+
+        expect(wrapper.find('[data-testid="cb-err"]').text()).toBe('Aceite obrigatório.');
+    });
 });
